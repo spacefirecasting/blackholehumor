@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Hole Humor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <img
+      src="https://drive.google.com/thumbnail?id=1bqbj-MoqLnrnMcB2bcXMtqCsY-ScnrpG&sz=w1000"
+      alt="Black Hole Humor Logo"
+      class="logo"
+    />
+    <p class="tagline">Comedy sketches, shorts, and cosmic nonsense.</p>
+  </header>
+
+  <main class="container">
+    <section id="video-grid" class="video-grid">
+      <!-- Videos from posts.json will appear here automatically -->
+    </section>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p>No videos dropped yet. Check back soon.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Black Hole Humor</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+      const patterns = [
+        /[?&]v=([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/
+      ];
+
+      for (const pattern of patterns) {
+        const match = trimmed.match(pattern);
+        if (match) return match[1];
+      }
+      return null;
+    }
+
+    async function loadVideos() {
+      const grid = document.getElementById('video-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      try {
+        const response = await fetch('posts.json?t=' + Date.now());
+        if (!response.ok) throw new Error('Could not load posts.json');
+        const posts = await response.json();
+
+        if (!Array.isArray(posts) || posts.length === 0) {
+          emptyState.hidden = false;
+          return;
+        }
+
+        posts.forEach((post) => {
+          const videoId = extractYouTubeId(post.youtubeUrl);
+          if (!videoId) return;
+
+          const isShort =
+            post.format === 'short' ||
+            (post.youtubeUrl && post.youtubeUrl.includes('/shorts/'));
+
+          const card = document.createElement('article');
+          card.className = 'video-card';
+
+          card.innerHTML = `
+            <div class="video-wrapper ${isShort ? 'is-short' : ''}">
+              <iframe
+                src="https://www.youtube.com/embed/${videoId}"
+                title="${post.title || 'Black Hole Humor Video'}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${post.title || 'Untitled Video'}</h2>
+              ${post.description ? `<p class="card-description">${post.description}</p>` : ''}
+              ${post.date ? `<span class="card-date">${post.date}</span>` : ''}
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        if (grid.children.length === 0) {
+          emptyState.hidden = false;
+        }
+      } catch (err) {
+        console.error(err);
+        emptyState.hidden = false;
+      }
+    }
+
+    loadVideos();
+  </script>
+</body>
+</html>
