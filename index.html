@@ -7,13 +7,36 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-   <video autoplay loop muted playsinline class="logo-video" width="360">
-  <source src="/Assets/BHH%20Logo%20Loop.mp4" type="video/mp4" />
-</video>
-    <p class="tagline">Comedy sketches, shorts, and cosmic nonsense.</p>
-  </header>
+<header class="site-header">
+  <div class="header-brand-row">
+    <!-- Left 2 Icons: TikTok & YouTube -->
+    <nav class="social-links" aria-label="Social media left">
+      <a href="https://www.tiktok.com/@blackholehumor" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <img src="/Assets/tiktok.png" alt="TikTok" width="44" height="44" />
+      </a>
+      <a href="https://www.youtube.com/@BlackHoleHumor" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <img src="/Assets/youtube.png" alt="YouTube" width="44" height="44" />
+      </a>
+    </nav>
 
+    <!-- Center Looping Video Logo -->
+    <video autoplay loop muted playsinline class="logo-video" width="360">
+      <source src="/Assets/BHH%20Logo%20Loop.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Right 2 Icons: Instagram & Facebook -->
+    <nav class="social-links" aria-label="Social media right">
+      <a href="https://www.instagram.com/blackholehumors/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="/Assets/instagram.png" alt="Instagram" width="44" height="44" />
+      </a>
+      <a href="https://www.facebook.com/BlackHoleHumor/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <img src="/Assets/facebook.png" alt="Facebook" width="44" height="44" />
+      </a>
+    </nav>
+  </div>
+
+  <p class="tagline">Comedy sketches, shorts, and cosmic nonsense.</p>
+</header>
   <main class="container">
     <section id="video-grid" class="video-grid">
       <!-- Videos from posts.json will appear here automatically -->
